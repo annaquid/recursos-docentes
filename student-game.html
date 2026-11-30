@@ -187,10 +187,7 @@ function genericReminder(room,stage){
   const answers=props.map(k=>'<p><strong>'+labels[k]+':</strong> '+(a[k]==='true'?'Sí':'No')+'</p>').join('');
   return '<div class="notice"><p class="tag">Recordatorio · Prueba anterior</p>'+answers+'</div>';
  }
- if(room===3&&stage===1){
-  const raw=a.divisor_lists||'—';
-  return '<div class="notice"><p class="tag">Recordatorio · Divisores positivos de la prueba anterior</p><p>'+raw+'</p><p>Dos números están relacionados cuando tienen el mismo número de divisores positivos.</p></div>';
- }
+
  if(room===3&&stage===2){
   const counts=(a.divisor_lists||'').split(',').map(x=>x.trim());
   const reminder=counts.length===10?counts.join(', '):'Vuelve a consultar los resultados de la prueba 1.';
