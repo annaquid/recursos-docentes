@@ -1,4 +1,4 @@
--- Actualización de validación para Sala 10: Z6 y cuatro pruebas.
+-- Actualización de validación para las salas 3 y 10: equivalencia por divisores y clausura transitiva en Z4.
 -- Ejecutar UNA VEZ en Supabase > SQL Editor después de actualizar student-game.html.
 -- No modifica progreso ni resultados de los estudiantes.
 BEGIN;
@@ -53,12 +53,8 @@ BEGIN
         AND p_answer->>'transitive'='true'
         AND p_answer->>'failed_property'='antisymmetric';
     WHEN 3 THEN
-      v_ok := regexp_replace(COALESCE(p_answer->>'class_0',''), '[{}()[:space:]]', '', 'g')='0'
-        AND regexp_replace(COALESCE(p_answer->>'class_1',''), '[{}()[:space:]]', '', 'g')='1,5'
-        AND regexp_replace(COALESCE(p_answer->>'class_2',''), '[{}()[:space:]]', '', 'g')='2,4'
-        AND regexp_replace(COALESCE(p_answer->>'class_3',''), '[{}()[:space:]]', '', 'g')='3'
-        AND regexp_replace(COALESCE(p_answer->>'quotient_z6',''), '[{}()[:space:]]', '', 'g') IN ('0,1,5,2,4,3','0,1,5,3,2,4','1,5,0,2,4,3','1,5,2,4,0,3','2,4,0,1,5,3','3,0,1,5,2,4')
-        AND p_answer->>'divisor_class_count'='4'
+      v_ok := regexp_replace(COALESCE(p_answer->>'divisor_counts',''), '[{}[:space:]]', '', 'g')='1,2,2,3,2,4,2,4,3,4'
+        AND regexp_replace(COALESCE(p_answer->>'divisor_classes',''), '[{}[:space:]]', '', 'g')='1|2,3,5,7|4,9|6,8,10'
         AND regexp_replace(COALESCE(p_answer->>'divisor_quotient',''), '[[:space:]]', '', 'g')='{{1},{2,3,5,7},{4,9},{6,8,10}}';
     WHEN 4 THEN
       v_ok := p_answer->>'divides_2_3'='false'
@@ -114,13 +110,12 @@ BEGIN
         AND p_answer->>'product'='8'
         AND p_answer->>'final_result'='16';
     WHEN 10 THEN
-      v_ok := translate(COALESCE(p_answer->>'relation_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,0,0,2,1,0,1,1,2,2,2,4,3,2,3,3,4,0,4,4,5,4,5,5'
+      v_ok := translate(COALESCE(p_answer->>'relation_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,0,0,1,1,1,1,2,2,2,2,3,3,3'
         AND p_answer->>'reflexive10'='true'
         AND p_answer->>'symmetric10'='false'
         AND p_answer->>'antisymmetric10'='true'
         AND p_answer->>'transitive10'='false'
-        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,4,1,2,1,4,2,0,3,0,3,4,4,2,5,0,5,2'
-        AND p_answer->>'order10'='false';
+        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,2,0,3,1,3';
   END CASE;
 
   UPDATE public.room_progress
