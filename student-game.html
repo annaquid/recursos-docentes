@@ -192,8 +192,9 @@ function genericReminder(room,stage){
   return '<div class="notice"><p class="tag">Recordatorio · Divisores positivos de la prueba anterior</p><p>'+raw+'</p><p>Dos números están relacionados cuando tienen el mismo número de divisores positivos.</p></div>';
  }
  if(room===3&&stage===2){
-  const yes=k=>a[k]==='true'?'Sí':a[k]==='false'?'No':'—';
-  return '<div class="notice"><p class="tag">Recordatorio · Relación y propiedades</p><p><strong>Conjunto:</strong> A={1,2,3,4,5,6,7,8,9,10}.</p><p><strong>Relación:</strong> xRy si tienen el mismo número de divisores positivos.</p><p><strong>Reflexiva:</strong> '+yes('divisor_reflexive')+' · <strong>Simétrica:</strong> '+yes('divisor_symmetric')+' · <strong>Antisimétrica:</strong> '+yes('divisor_antisymmetric')+' · <strong>Transitiva:</strong> '+yes('divisor_transitive')+'</p></div>';
+  const counts=(a.divisor_lists||'').split(',').map(x=>x.trim());
+  const reminder=counts.length===10?counts.join(', '):'Vuelve a consultar los resultados de la prueba 1.';
+  return '<div class="notice"><p class="tag">Recordatorio · Número de divisores positivos</p><p><strong>Para los números 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10, respectivamente:</strong></p><p style="font-size:1.05rem;font-weight:700;letter-spacing:.04em">'+reminder+'</p><p>Dos elementos están relacionados si tienen el mismo número de divisores positivos.</p></div>';
  }
  if(room===4&&stage===1){
   const yes=k=>a[k]==='true'?'Sí':'No';
