@@ -48,7 +48,7 @@ tasks[8]=[
  {h:"4. Resta final",p:"Calcula 6−4·5⁻¹ en ℤ₁₈ y expresa el resultado entre 0 y 17.",f:[["final_result","Resultado final en ℤ₁₈","number"]]}
 ];
 tasks[9]=[
- {h:"1. La relación en ℤ₄",p:"En ℤ₄={0,1,2,3} se define la relación R mediante: x̄ R ȳ si y solo si x̄=ȳ, o bien x∈{0,1,2} e y≡x+1 (mod 4), tomando x e y como representantes en {0,1,2,3}. Escribe todos los pares (x,y) de R, ordenados primero por x y después por y.",f:[["relation_pairs","Pares de la relación R","text"]]},
+ {h:"1. La relación en ℤ₄",p:"En ℤ₄={0,1,2,3}, se define la relación R así: xRy si y solo si x=y o y≡x+1 (mod 4). Calcula todos los pares (x,y) que pertenecen a R y escríbelos ordenados primero por x y después por y.",f:[["relation_pairs","Pares de la relación R","text"]]},
  {h:"2. Analiza las propiedades",p:"Para la relación R definida en ℤ₄, indica si es reflexiva, simétrica, antisimétrica y transitiva.",f:[["reflexive10","Reflexiva","select"],["symmetric10","Simétrica","select"],["antisymmetric10","Antisimétrica","select"],["transitive10","Transitiva","select"]],opts:["true","false"]},
  {h:"3. Repara la relación",p:"Añade el número mínimo de pares necesarios para que R sea transitiva. Escribe únicamente los pares nuevos, ordenados por x y después por y.",f:[["added_pairs","Pares que hay que añadir","text"]]}
 ];
@@ -279,9 +279,9 @@ function genericAdvance(){
  if(room===9&&progress.stage===1){if(progress.answers.inverse5!=="11"){$("feedback").textContent="Busca un número que multiplicado por 5 sea congruente con 1 módulo 18.";return}}
  if(room===9&&progress.stage===2){if(progress.answers.product!=="8"){$("feedback").textContent="Multiplica por el inverso y reduce el resultado módulo 18.";return}}
  if(room===9&&progress.stage===3){if(progress.answers.final_result!=="16"){$("feedback").textContent="Realiza la resta en ℤ₁₈ y expresa el resultado entre 0 y 17.";return}}
- if(room===10&&progress.stage===0){const pairs=[...progress.answers.relation_pairs.matchAll(/\((\d)\s*,\s*(\d)\)/g)].map(m=>m[1]+","+m[2]);pairs.sort((a,b)=>Number(a[0])-Number(b[0])||Number(a[2])-Number(b[2]));if(pairs.join(",")!=="0,0,0,1,1,1,1,2,2,2,2,3,3,3"){$("feedback").textContent="Incluye los cuatro pares reflexivos y las tres flechas de la relación.";return}}
+ if(room===10&&progress.stage===0){const pairs=[...progress.answers.relation_pairs.matchAll(/\((\d)\s*,\s*(\d)\)/g)].map(m=>m[1]+","+m[2]);pairs.sort((a,b)=>Number(a[0])-Number(b[0])||Number(a[2])-Number(b[2]));if(pairs.join(",")!=="0,0,0,1,1,1,1,2,2,2,2,3,3,0,3,3"){$("feedback").textContent="Incluye los cuatro pares reflexivos y las tres flechas de la relación.";return}}
  if(room===10&&progress.stage===1){const a=progress.answers;if(a.reflexive10!=="true"||a.symmetric10!=="false"||a.antisymmetric10!=="true"||a.transitive10!=="false"){$("feedback").textContent="La relación es reflexiva y antisimétrica. No es simétrica ni transitiva: revisa las cadenas de flechas.";return}}
- if(room===10&&progress.stage===2){const pairs=[...progress.answers.added_pairs.matchAll(/\((\d)\s*,\s*(\d)\)/g)].map(m=>m[1]+","+m[2]);pairs.sort((a,b)=>Number(a[0])-Number(b[0])||Number(a[2])-Number(b[2]));if(pairs.join(",")!=="0,2,0,3,1,3"){$("feedback").textContent="Completa todas las cadenas: 0→1→2, 1→2→3 y 0→1→2→3.";return}}
+ if(room===10&&progress.stage===2){const pairs=[...progress.answers.added_pairs.matchAll(/\((\d)\s*,\s*(\d)\)/g)].map(m=>m[1]+","+m[2]);pairs.sort((a,b)=>Number(a[0])-Number(b[0])||Number(a[2])-Number(b[2]));if(pairs.join(",")!=="0,2,0,3,1,0,1,3,2,0,2,1,3,1,3,2"){$("feedback").textContent="Completa todas las cadenas que aparecen al recorrer el ciclo 0→1→2→3→0.";return}}
  
  if(progress.stage<ts.length-1){progress.stage++;renderActivity();return}
  submitAnswer();
