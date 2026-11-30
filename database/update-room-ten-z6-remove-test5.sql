@@ -58,7 +58,7 @@ BEGIN
         AND p_answer->>'divisor_symmetric'='true'
         AND p_answer->>'divisor_antisymmetric'='false'
         AND p_answer->>'divisor_transitive'='true'
-        AND regexp_replace(COALESCE(p_answer->>'divisor_classes',''), '[[:space:]]', '', 'g')='{1}|{2,3,5,7}|{4,9}|{6,8,10}'
+        AND p_answer->>'divisor_class_count'='4'
         AND regexp_replace(COALESCE(p_answer->>'divisor_quotient',''), '[[:space:]]', '', 'g')='{{1},{2,3,5,7},{4,9},{6,8,10}}';
     WHEN 4 THEN
       v_ok := p_answer->>'divides_2_3'='false'
