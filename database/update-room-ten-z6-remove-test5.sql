@@ -53,8 +53,12 @@ BEGIN
         AND p_answer->>'transitive'='true'
         AND p_answer->>'failed_property'='antisymmetric';
     WHEN 3 THEN
-      v_ok := regexp_replace(COALESCE(p_answer->>'divisor_counts',''), '[{}[:space:]]', '', 'g')='1,2,2,3,2,4,2,4,3,4'
-        AND regexp_replace(COALESCE(p_answer->>'divisor_classes',''), '[{}[:space:]]', '', 'g')='1|2,3,5,7|4,9|6,8,10'
+      v_ok := regexp_replace(COALESCE(p_answer->>'divisor_lists',''), '[[:space:]]', '', 'g')='1:{1};2:{1,2};3:{1,3};4:{1,2,4};5:{1,5};6:{1,2,3,6};7:{1,7};8:{1,2,4,8};9:{1,3,9};10:{1,2,5,10}'
+        AND p_answer->>'divisor_reflexive'='true'
+        AND p_answer->>'divisor_symmetric'='true'
+        AND p_answer->>'divisor_antisymmetric'='false'
+        AND p_answer->>'divisor_transitive'='true'
+        AND regexp_replace(COALESCE(p_answer->>'divisor_classes',''), '[[:space:]]', '', 'g')='{1}|{2,3,5,7}|{4,9}|{6,8,10}'
         AND regexp_replace(COALESCE(p_answer->>'divisor_quotient',''), '[[:space:]]', '', 'g')='{{1},{2,3,5,7},{4,9},{6,8,10}}';
     WHEN 4 THEN
       v_ok := p_answer->>'divides_2_3'='false'
