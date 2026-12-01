@@ -1,17 +1,17 @@
-# Arquitectura técnica
+# Discretamente · Arquitectura técnica
 
 ## Componentes
 
 ### Aplicación del estudiante
 - Entrada por código de sesión.
 - Registro con alias o identificador definido por el profesor.
-- Pantalla de misión, salas, temporizador y progreso.
+- Pantalla del Atlas de lo Discreto, diez sellos, temporizador y progreso de restauración.
 - Interacciones matemáticas y validación del servidor cuando proceda.
 
 ### Panel docente
-- Crear y configurar sesión.
+- Activar una misión y configurar la sesión.
 - Abrir/cerrar acceso e iniciar/pausar partida.
-- Ver participantes y progreso.
+- Ver participantes y progreso en la restauración del Atlas.
 - Consultar resultados y estadísticas.
 - Exportar resultados.
 
