@@ -27,6 +27,7 @@ BEGIN
       SELECT jsonb_agg(jsonb_build_object(
         'participant_id', p.id,
         'alias', p.alias,
+        'student_name', p.student_name,
         'status', p.status,
         'joined_at', p.joined_at,
         'last_seen_at', p.last_seen_at,
