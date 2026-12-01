@@ -19,6 +19,7 @@ DECLARE
   v_r public.room_progress%ROWTYPE;
   v_ok boolean := false;
   v_score integer := 100;
+  v_errors integer := 0;
 BEGIN
   SELECT * INTO v_p FROM public.participants
   WHERE id=p_participant_id
@@ -34,11 +35,8 @@ BEGIN
   IF NOT FOUND OR v_r.status='locked' THEN RETURN jsonb_build_object('accepted',false,'message','Esta sala todavía está bloqueada.'); END IF;
   IF v_r.status='completed' THEN RETURN jsonb_build_object('accepted',true,'message','Sala ya superada.','score',v_r.score); END IF;
 
-  v_score := CASE WHEN COALESCE(v_r.attempts,0)+1=1 THEN 100
-                  WHEN COALESCE(v_r.attempts,0)+1=2 THEN 80
-                  WHEN COALESCE(v_r.attempts,0)+1=3 THEN 60
-                  WHEN COALESCE(v_r.attempts,0)+1=4 THEN 40
-                  ELSE 20 END;
+  v_errors := LEAST(4,GREATEST(0,COALESCE(NULLIF(p_answer->>'_errors','')::integer,0)));
+  v_score := GREATEST(20,100-20*v_errors);
 
   CASE p_room_number
     WHEN 1 THEN
@@ -129,7 +127,7 @@ BEGIN
   END CASE;
 
   UPDATE public.room_progress
-  SET attempts=attempts+1,
+  SET attempts=attempts+1+v_errors,
       started_at=COALESCE(started_at, v_r.updated_at, now()),
       status=CASE WHEN v_ok THEN 'completed' ELSE 'in_progress' END,
       score=CASE WHEN v_ok THEN GREATEST(COALESCE(score,0),v_score) ELSE score END,
