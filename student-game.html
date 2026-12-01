@@ -157,7 +157,7 @@ function renderRoom2(){
 function showRoomTransition(from,to){
  roomTransitionActive=true;
  const el=$("activity");
- el.innerHTML='<div class="room-transition" id="roomTransition"><div class="transition-orbit">✦</div><p class="tag">Recorrido matemático</p><h2>¡Reto '+from+' superado!</h2><p class="transition-copy">Has superado este desafío. ¡Sigue avanzando!</p><div class="transition-lock"><span class="lock-core">✓</span></div><p class="transition-unlock">El reto '+to+' ya está disponible.</p><div class="transition-line"><span></span></div><p class="tag">SIGUIENTE DESAFÍO · RETO '+to</p><button type="button" class="primary" id="unlockNextRoom">Continuar al reto '+to</button></div>';
+  el.innerHTML=`<div class="room-transition" id="roomTransition"><div class="transition-orbit">✦</div><p class="tag">Recorrido matemático</p><h2>¡Reto ${from} superado!</h2><p class="transition-copy">Has superado este desafío. ¡Sigue avanzando!</p><div class="transition-lock"><span class="lock-core">✓</span></div><p class="transition-unlock">El reto ${to} ya está disponible.</p><div class="transition-line"><span></span></div><p class="tag">SIGUIENTE DESAFÍO · RETO ${to}</p><button type="button" class="primary" id="unlockNextRoom">Continuar al reto ${to}</button></div>`;
  $("unlockNextRoom").onclick=()=>{const panel=$("roomTransition");const button=$("unlockNextRoom");if(button)button.disabled=true;roomTransitionActive=false;if(panel){panel.classList.add("room-transition-exit");window.setTimeout(()=>renderActivity(),650)}else renderActivity()};
 }
 function room2Validate(){
