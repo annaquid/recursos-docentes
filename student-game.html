@@ -117,6 +117,7 @@ function room1Validate(){
   else if(room1Data.diagnosis.equivalence!=="false"||room1Data.diagnosis.partial_order!=="false")room1Error='Respuesta incorrecta. Revisa tu diagnóstico e inténtalo de nuevo.';
   else{room1Error='Diagnóstico correcto. Registrando resultado…';submitAnswer();return}
  }
+ if(room1Error)room1Mistakes++;
  renderRoom1();
 }
 function room2Progress(){return '<div class="mission-step">'+[0,1,2,3].map((n)=>'<span class="step-dot '+(room2Stage===n?'active':room2Stage>n?'done':'')+'">'+(n+1)+'</span>').join('')+'<span class="muted">Cuatro pruebas · lectura de matrices</span></div>'}
