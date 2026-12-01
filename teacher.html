@@ -55,7 +55,7 @@ async function loadProgress(sessionId,host){
  ["Pos.","Participante","Progreso",...progressNames,"Puntos","Intentos","Tiempo total","Precisión","Velocidad","Nota final","Última conexión"].forEach(x=>tr.append(makeCell("th",x)));
  thead.append(tr);table.append(thead);const tbody=document.createElement("tbody");
  participants.forEach((p,index)=>{
-  const row=document.createElement("tr");row.append(makeCell("td",p.final_score==null?"—":String(index+1)));row.append(makeCell("td",p.alias||"Participante"));
+  const row=document.createElement("tr");row.append(makeCell("td",p.final_score==null?"—":String(index+1)));row.append(makeCell("td",(p.student_name||"Nombre no indicado")+(p.alias?" · "+p.alias:"")));
   row.append(makeCell("td",(p.completed_rooms||0)+"/10"));
   const rooms=p.rooms||[];
   for(let n=1;n<=10;n++){
