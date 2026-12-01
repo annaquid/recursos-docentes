@@ -172,3 +172,61 @@ $$;
 REVOKE ALL ON FUNCTION public.submit_room_answer(uuid,text,integer,jsonb) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.submit_room_answer(uuid,text,integer,jsonb) TO anon,authenticated;
 COMMIT;
+
+
+-- El tiempo individual empieza al registrarse el participante (joined_at)
+-- y termina al completar la décima sala. La clasificación pondera precisión (70 %)
+-- y velocidad (30 %). La velocidad se normaliza respecto al más rápido que haya terminado.
+CREATE OR REPLACE FUNCTION public.get_teacher_session_progress(p_session_id uuid)
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+  v_result jsonb;
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RETURN jsonb_build_object('error','Debes iniciar sesión para consultar el progreso.');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.game_sessions s WHERE s.id=p_session_id AND s.teacher_id=auth.uid()) THEN
+    RETURN jsonb_build_object('error','No tienes permiso para consultar esta sesión.');
+  END IF;
+  WITH participant_data AS (
+    SELECT p.id,p.alias,p.status,p.joined_at,p.last_seen_at,
+      (SELECT count(*)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id AND rp.status='completed') AS completed_rooms,
+      (SELECT COALESCE(sum(rp.score),0)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id) AS total_score,
+      (SELECT COALESCE(sum(rp.attempts),0)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id) AS total_attempts,
+      gr.elapsed_seconds,gr.finished_at,
+      COALESCE((SELECT jsonb_agg(jsonb_build_object(
+        'room_number',rp.room_number,'status',rp.status,'score',rp.score,
+        'attempts',rp.attempts,'hints_used',rp.hints_used,
+        'started_at',rp.started_at,'completed_at',rp.completed_at,'updated_at',rp.updated_at
+      ) ORDER BY rp.room_number) FROM public.room_progress rp WHERE rp.participant_id=p.id),'[]'::jsonb) AS rooms
+    FROM public.participants p
+    LEFT JOIN public.game_results gr ON gr.participant_id=p.id
+    WHERE p.session_id=p_session_id
+  ), finished AS (
+    SELECT min(elapsed_seconds) AS fastest_seconds FROM participant_data
+    WHERE completed_rooms=10 AND finished_at IS NOT NULL AND elapsed_seconds>0
+  )
+  SELECT jsonb_build_object(
+    'session_id',s.id,'session_title',s.title,'session_status',s.status,
+    'participants',COALESCE((SELECT jsonb_agg(jsonb_build_object(
+      'participant_id',d.id,'alias',d.alias,'status',d.status,'joined_at',d.joined_at,
+      'last_seen_at',d.last_seen_at,'completed_rooms',d.completed_rooms,
+      'total_score',d.total_score,'total_attempts',d.total_attempts,
+      'elapsed_seconds',d.elapsed_seconds,'finished_at',d.finished_at,
+      'precision_score',CASE WHEN d.completed_rooms=10 THEN round(d.total_score::numeric/1000*100,2) ELSE NULL END,
+      'speed_score',CASE WHEN d.completed_rooms=10 AND d.finished_at IS NOT NULL AND d.elapsed_seconds>0 AND f.fastest_seconds>0 THEN round(f.fastest_seconds::numeric/d.elapsed_seconds*100,2) ELSE NULL END,
+      'final_score',CASE WHEN d.completed_rooms=10 AND d.finished_at IS NOT NULL AND d.elapsed_seconds>0 AND f.fastest_seconds>0 THEN round(0.7*(d.total_score::numeric/1000*100)+0.3*(f.fastest_seconds::numeric/d.elapsed_seconds*100),2) ELSE NULL END,
+      'rooms',d.rooms
+    ) ORDER BY (CASE WHEN d.completed_rooms=10 AND d.finished_at IS NOT NULL AND d.elapsed_seconds>0 AND f.fastest_seconds>0 THEN round(0.7*(d.total_score::numeric/1000*100)+0.3*(f.fastest_seconds::numeric/d.elapsed_seconds*100),2) ELSE NULL END) DESC NULLS LAST,d.elapsed_seconds ASC NULLS LAST,d.total_attempts ASC,d.alias)
+    FROM participant_data d CROSS JOIN finished f),'[]'::jsonb)
+  ) INTO v_result
+  FROM public.game_sessions s WHERE s.id=p_session_id AND s.teacher_id=auth.uid();
+  RETURN COALESCE(v_result,jsonb_build_object('error','No se ha encontrado la sesión.'));
+END;
+$$;
+REVOKE ALL ON FUNCTION public.get_teacher_session_progress(uuid) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.get_teacher_session_progress(uuid) TO authenticated;
