@@ -145,15 +145,15 @@ BEGIN
   END IF;
 
   IF v_ok THEN
-    INSERT INTO public.game_results(participant_id,total_score,completed_rooms,elapsed_seconds,finished_at,summary)
-    SELECT p_participant_id,
+    INSERT INTO public.game_results(participant_id,student_name,total_score,completed_rooms,elapsed_seconds,finished_at,summary)
+    SELECT p_participant_id,v_p.student_name,
       (SELECT COALESCE(sum(score),0) FROM public.room_progress WHERE participant_id=p_participant_id),
       (SELECT count(*) FROM public.room_progress WHERE participant_id=p_participant_id AND status='completed'),
       GREATEST(0,extract(epoch FROM(now()-COALESCE(v_p.joined_at,now())))::integer),
       CASE WHEN p_room_number=10 THEN now() ELSE NULL END,
       jsonb_build_object('last_room',p_room_number)
     ON CONFLICT(participant_id) DO UPDATE SET
-      total_score=EXCLUDED.total_score,completed_rooms=EXCLUDED.completed_rooms,
+      student_name=EXCLUDED.student_name,total_score=EXCLUDED.total_score,completed_rooms=EXCLUDED.completed_rooms,
       elapsed_seconds=EXCLUDED.elapsed_seconds,
       finished_at=COALESCE(EXCLUDED.finished_at,public.game_results.finished_at),
       summary=EXCLUDED.summary;
