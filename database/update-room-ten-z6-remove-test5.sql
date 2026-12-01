@@ -119,7 +119,7 @@ BEGIN
         AND p_answer->>'symmetric10'='false'
         AND p_answer->>'antisymmetric10'='true'
         AND p_answer->>'transitive10'='false'
-        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,2,0,3,1,3','0,2,1,3,0,3','0,3,0,2,1,3','0,3,1,3,0,2','1,3,0,2,0,3','1,3,0,3,0,2';
+        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '') IN ('0,2,0,3,1,3','0,2,1,3,0,3','0,3,0,2,1,3','0,3,1,3,0,2','1,3,0,2,0,3','1,3,0,3,0,2');
   END CASE;
 
   UPDATE public.room_progress
