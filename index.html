@@ -4,42 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142d2a">
-  <meta name="description" content="Escape room matemático presencial para Matemática Discreta.">
-  <title>Discretamente · Matemática Discreta</title>
+  <meta name="description" content="Discretamente: una aventura interactiva de Matemática Discreta. Reconstruye el Atlas de lo Discreto resolviendo diez desafíos.">
+  <title>Discretamente · El Atlas de lo Discreto</title>
   <style>
     :root{color-scheme:dark;--bg:#101b1b;--panel:#192929;--line:#304443;--ink:#edf5ef;--muted:#a7b9b0;--accent:#a5e3bd}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#25443b 0,transparent 42%),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
     .wrap{width:min(980px,calc(100% - 40px));margin:auto}header{padding:26px 0;border-bottom:1px solid #ffffff18}.brand{font-size:.78rem;letter-spacing:.18em;color:var(--accent);font-weight:750}
-    main{padding:76px 0 88px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700}
+    main{padding:70px 0 84px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:700}
     h1{font-size:clamp(2.7rem,7vw,5.7rem);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px;max-width:780px}
-    .lead{font-size:1.18rem;color:#c4d2ca;max-width:700px}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #628b72;border-radius:999px;padding:7px 13px;color:var(--accent);font-size:.85rem;margin-top:24px}
+    .lead{font-size:1.18rem;color:#c4d2ca;max-width:760px}.story{max-width:760px;color:#d9e5dd;border-left:2px solid var(--accent);padding-left:18px;margin:26px 0}.story strong{color:var(--accent)}
+    .status{display:inline-flex;align-items:center;gap:9px;border:1px solid #628b72;border-radius:999px;padding:7px 13px;color:var(--accent);font-size:.85rem;margin-top:12px}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}.card{background:#192929cc;border:1px solid var(--line);border-radius:18px;padding:23px}.card small{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:700}.card h2{font-size:1.2rem;margin:8px 0}.card p{color:var(--muted);margin:0}
+    .section-title{font-size:1.5rem;margin:54px 0 8px}.section-copy{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.card{background:#192929cc;border:1px solid var(--line);border-radius:18px;padding:23px}.card small{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-weight:700}.card h2{font-size:1.2rem;margin:8px 0}.card p{color:var(--muted);margin:0}
+    .rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}.room{background:#172624;border:1px solid var(--line);border-radius:14px;padding:15px}.room b{color:var(--accent);font-size:.78rem;letter-spacing:.1em}.room h3{margin:4px 0;font-size:1rem}.room p{color:var(--muted);font-size:.9rem;margin:0}
+    a{color:var(--accent);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}.action{display:inline-block;margin-top:15px;padding:10px 14px;border:1px solid #628b72;border-radius:10px}
     footer{border-top:1px solid #ffffff18;padding:24px 0;color:#91a59b;font-size:.85rem}
-    @media(max-width:650px){main{padding:54px 0}.grid{grid-template-columns:1fr}h1{font-size:3.3rem}}
+    @media(max-width:650px){main{padding:48px 0}.grid,.rooms{grid-template-columns:1fr}h1{font-size:3.3rem}}
   </style>
 </head>
 <body>
-  <header><div class="wrap"><div class="brand">MATEMÁTICA DISCRETA · EXPERIENCIA INTERACTIVA</div></div></header>
+  <header><div class="wrap"><div class="brand">DISCRETAMENTE · MATEMÁTICA DISCRETA</div></div></header>
   <main class="wrap">
-    <div class="eyebrow">Una misión matemática · 60 minutos</div>
-    <h1>Discretamente.</h1>
-    <p class="lead">Una instalación de investigación ha quedado bloqueada. Diez mecanismos protegen el código de emergencia. Tendrás que utilizar tus conocimientos de Matemática Discreta para recuperar los fragmentos y completar la misión.</p>
-    <div class="status"><span class="dot"></span> Experiencia en preparación</div>
-    <section class="grid" aria-label="Salas de la misión">
-      <article class="card"><small>Sala 01</small><h2>El registro de pares</h2><p>Pares ordenados, matriz, dominio y recorrido.</p></article>
-      <article class="card"><small>Sala 02</small><h2>El sistema de propiedades</h2><p>Reflexividad, simetría, antisimetría y transitividad.</p></article>
-      <article class="card"><small>Sala 03</small><h2>Relaciones encadenadas</h2><p>Relación inversa y composición.</p></article>
-      <article class="card"><small>Sala 04</small><h2>La cámara de equivalencias</h2><p>Clases de equivalencia y conjunto cociente.</p></article>
-      <article class="card"><small>Sala 05</small><h2>La torre de clasificación</h2><p>Relaciones definidas mediante expresiones algebraicas.</p></article>
-      <article class="card"><small>Sala 06</small><h2>El mecanismo de orden</h2><p>Divisibilidad, orden parcial y diagramas de Hasse.</p></article>
-      <article class="card"><small>Sala 07</small><h2>El algoritmo de rescate</h2><p>Algoritmo de Euclides y máximo común divisor.</p></article>
-      <article class="card"><small>Sala 08</small><h2>La identidad perdida</h2><p>Identidad de Bézout y ecuaciones diofánticas.</p></article>
-      <article class="card"><small>Sala 09</small><h2>El cifrado modular</h2><p>Restos, potencias e inversos módulo n.</p></article>
-      <article class="card"><small>Sala 10</small><h2>La última congruencia</h2><p>Congruencias lineales y conjunto de soluciones.</p></article>
-      <article class="card"><small>Objetivo</small><h2>Recuperar el código</h2><p>Completa las diez salas antes de que se agote el tiempo.</p></article>
+    <div class="eyebrow">Una aventura matemática · 60 minutos · 10 desafíos</div>
+    <h1>El conocimiento también se construye pieza a pieza.</h1>
+    <p class="lead"><strong>Discretamente</strong> te invita a entrar en el Atlas de lo Discreto: un archivo que conserva las estructuras matemáticas que mantienen conectados los sistemas de una ciudad.</p>
+    <div class="story">Esta noche, un fallo ha desordenado el Atlas y sus diez sellos se han bloqueado. Sin ellos, las rutas, los registros y los códigos de la ciudad quedarán desconectados. Tu equipo ha sido convocado para <strong>reconstruir el archivo</strong>. Cada sala guarda una estructura distinta y cada respuesta correcta permite recuperar una pieza del Atlas. Observa, relaciona, demuestra y avanza: la lógica será tu herramienta.</div>
+    <div class="status"><span class="dot"></span> Tu misión: restaurar los diez sellos</div>
+
+    <h2 class="section-title">El recorrido</h2>
+    <p class="section-copy">Diez salas. Diez fragmentos. Un único objetivo: devolver el orden al Atlas.</p>
+    <section class="rooms" aria-label="Diez salas de Discretamente">
+      <article class="room"><b>SELLO 01</b><h3>El registro de pares</h3><p>Pares ordenados, matrices, dominio y recorrido.</p></article>
+      <article class="room"><b>SELLO 02</b><h3>El sistema de propiedades</h3><p>Propiedades de las relaciones y su clasificación.</p></article>
+      <article class="room"><b>SELLO 03</b><h3>Las clases ocultas</h3><p>Relaciones de equivalencia y conjuntos cociente.</p></article>
+      <article class="room"><b>SELLO 04</b><h3>El mapa de divisibilidad</h3><p>Relaciones de orden y elementos comparables.</p></article>
+      <article class="room"><b>SELLO 05</b><h3>La estructura del Atlas</h3><p>Diagramas de Hasse, cotas, ínfimo y supremo.</p></article>
+      <article class="room"><b>SELLO 06</b><h3>La máquina de Euclides</h3><p>Algoritmo de Euclides e identidad de Bézout.</p></article>
+      <article class="room"><b>SELLO 07</b><h3>El código de los restos</h3><p>Aritmética modular y congruencias.</p></article>
+      <article class="room"><b>SELLO 08</b><h3>La clave fragmentada</h3><p>Resolución de congruencias.</p></article>
+      <article class="room"><b>SELLO 09</b><h3>La llave modular</h3><p>Inversos y operaciones modulares.</p></article>
+      <article class="room"><b>SELLO 10</b><h3>El sello final</h3><p>Relaciones en Z₄ y reconstrucción del último fragmento.</p></article>
     </section>
-  <section class="grid"><article class="card"><small>Estudiantes</small><h2>Jugar a Discretamente</h2><p>Introduce el código de clase para comenzar.</p><p style="margin-top:14px"><a href="join.html">Entrar al juego →</a></p></article><article class="card"><small>Profesorado</small><h2>Panel docente</h2><p>Crear sesiones y seguir el progreso del alumnado.</p><p style="margin-top:14px"><a href="teacher.html">Abrir panel docente →</a></p></article></section></main>
-  <footer><div class="wrap">Escape matemático · Matemática Discreta</div></footer>
+
+    <h2 class="section-title">Accede al archivo</h2>
+    <section class="grid">
+      <article class="card"><small>Para participantes</small><h2>¿Preparado para la misión?</h2><p>Introduce el código de sesión que te facilitará la profesora y elige tu alias.</p><a class="action" href="join.html">Entrar en Discretamente →</a></article>
+      <article class="card"><small>Para profesorado</small><h2>Centro de control</h2><p>Crea la sesión, comparte el código y observa cómo se recuperan los sellos en tiempo real.</p><a class="action" href="teacher.html">Abrir panel docente →</a></article>
+    </section>
+  </main>
+  <footer><div class="wrap">Discretamente · Una experiencia de Matemática Discreta</div></footer>
 </body>
 </html>
