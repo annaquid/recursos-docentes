@@ -191,7 +191,7 @@ BEGIN
     RETURN jsonb_build_object('error','No tienes permiso para consultar esta sesión.');
   END IF;
   WITH participant_data AS (
-    SELECT p.id,p.alias,p.status,p.joined_at,p.last_seen_at,
+    SELECT p.id,p.alias,p.student_name,p.status,p.joined_at,p.last_seen_at,
       (SELECT count(*)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id AND rp.status='completed') AS completed_rooms,
       (SELECT COALESCE(sum(rp.score),0)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id) AS total_score,
       (SELECT COALESCE(sum(rp.attempts),0)::integer FROM public.room_progress rp WHERE rp.participant_id=p.id) AS total_attempts,
@@ -211,7 +211,7 @@ BEGIN
   SELECT jsonb_build_object(
     'session_id',s.id,'session_title',s.title,'session_status',s.status,
     'participants',COALESCE((SELECT jsonb_agg(jsonb_build_object(
-      'participant_id',d.id,'alias',d.alias,'status',d.status,'joined_at',d.joined_at,
+      'participant_id',d.id,'alias',d.alias,'student_name',d.student_name,'status',d.status,'joined_at',d.joined_at,
       'last_seen_at',d.last_seen_at,'completed_rooms',d.completed_rooms,
       'total_score',d.total_score,'total_attempts',d.total_attempts,
       'elapsed_seconds',d.elapsed_seconds,'finished_at',d.finished_at,
