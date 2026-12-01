@@ -1,6 +1,10 @@
 -- Registrar el primer instante en que un participante abre una sala.
 -- Ejecutar UNA VEZ en Supabase > SQL Editor.
 -- El inicio se conserva aunque el estudiante vuelva a entrar en la misma sala.
+-- La columna debe existir antes de crear/ejecutar la función.
+ALTER TABLE public.room_progress
+  ADD COLUMN IF NOT EXISTS started_at timestamptz;
+
 CREATE OR REPLACE FUNCTION public.start_room_attempt(
   p_participant_id uuid,
   p_token text,
