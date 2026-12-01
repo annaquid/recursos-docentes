@@ -1,22 +1,36 @@
-# Diseño funcional
+# Discretamente · Diseño funcional
 
-## Experiencia
+## Identidad
 
-Escape room matemático individual, presencial, de 60 minutos. Todos los estudiantes realizan las mismas misiones y retos; la puntuación y el progreso se registran individualmente.
+**Nombre:** Discretamente  
+**Subtítulo:** El Atlas de lo Discreto  
+**Formato:** experiencia interactiva individual, presencial, de Matemática Discreta.  
+**Duración:** 60 minutos.
 
-## Narrativa provisional
+## Narrativa
 
-Una instalación de investigación ha quedado bloqueada. El alumnado debe recuperar cinco fragmentos del código de emergencia resolviendo cinco salas.
+El Atlas de lo Discreto es un archivo que conserva las estructuras matemáticas que mantienen conectados los sistemas de una ciudad: relaciones, órdenes, divisibilidad y códigos. Un fallo ha desordenado el Atlas y bloqueado sus diez sellos. Cada participante forma parte del equipo de restauración y debe superar diez salas para recuperar los fragmentos. Cada reto resuelto devuelve una pieza al archivo. Al recuperar el décimo sello, el Atlas vuelve a estar completo.
 
-## Distribución temporal
+El profesorado actúa como coordinación de la misión desde el **Centro de control**. El alumnado entra en el archivo con un código de sesión y un alias.
+
+## Recorrido de diez salas
+
+1. Relaciones y pares ordenados.
+2. Propiedades de relaciones.
+3. Relaciones de equivalencia.
+4. Divisibilidad y orden.
+5. Diagramas de Hasse.
+6. Algoritmo de Euclides.
+7. Aritmética modular.
+8. Congruencias.
+9. Inversos y operaciones modulares.
+10. Relaciones en Z₄.
+
+## Distribución temporal orientativa
 
 - 00–05: introducción y acceso.
-- 05–15: sala 1, relaciones binarias.
-- 15–27: sala 2, equivalencia y orden.
-- 27–39: sala 3, divisibilidad, Euclides y Bézout.
-- 39–49: sala 4, congruencias y aritmética modular.
-- 49–57: sala 5, congruencias lineales.
-- 57–60: código final y cierre.
+- 05–55: diez salas y recuperación progresiva de sellos.
+- 55–60: reconstrucción del Atlas y cierre.
 
 ## Principios de interacción
 
