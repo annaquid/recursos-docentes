@@ -114,12 +114,12 @@ BEGIN
         AND p_answer->>'product'='8'
         AND p_answer->>'final_result'='16';
     WHEN 10 THEN
-      v_ok := translate(COALESCE(p_answer->>'relation_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,0,0,1,1,1,1,2,2,2,2,3,3,0,3,3'
+      v_ok := translate(COALESCE(p_answer->>'relation_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,0,0,1,1,1,1,2,2,2,2,3,3,3'
         AND p_answer->>'reflexive10'='true'
         AND p_answer->>'symmetric10'='false'
         AND p_answer->>'antisymmetric10'='true'
         AND p_answer->>'transitive10'='false'
-        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,2,0,3,1,0,1,3,2,0,2,1,3,1,3,2';
+        AND translate(COALESCE(p_answer->>'added_pairs',''), ' {}()[]' || chr(9) || chr(10) || chr(13), '')='0,2,0,3,1,3';
   END CASE;
 
   UPDATE public.room_progress
